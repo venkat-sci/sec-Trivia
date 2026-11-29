@@ -1,0 +1,18 @@
+{
+  "title": "The SEC Trivia Book | SEC Sports Trivia & Gifts",
+  "description": "Test your SEC sports knowledge with The SEC Trivia Book from Sky Blue Media—140 pages covering all 16 schools, legendary rivalries, champions, traditions, coaches, and players.",
+  "language": "en",
+  "robots": {
+    "index": true
+  },
+  "openGraph": {
+    "image": "/sec-trivia-cover.avif"
+  },
+  "customScripts": {
+    "headEnd": "<meta name=\"author\" content=\"Sky Blue Media\"><meta name=\"keywords\" content=\"SEC trivia book, college football trivia, Southeastern Conference, SEC sports gift, college sports trivia, tailgate game\"><meta property=\"og:type\" content=\"book\"><meta property=\"og:site_name\" content=\"Sky Blue Media\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Book\",\"name\":\"The SEC Trivia Book\",\"alternateName\":\"The SEC Trivia Book: For fans of the Southeastern Conference and its member institutions\",\"description\":\"A 140-page trivia book covering all 16 Southeastern Conference member institutions, including rivalries, championships, coaches, players, and campus traditions.\",\"inLanguage\":\"en\",\"numberOfPages\":140,\"image\":\"/sec-trivia-cover.avif\",\"author\":{\"@type\":\"Organization\",\"name\":\"Sky Blue Media\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Sky Blue Media\"},\"genre\":[\"Sports trivia\",\"College sports\",\"Reference\"],\"offers\":{\"@type\":\"Offer\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.amazon.com/SEC-Trivia-Book-Southeastern-institutions/dp/B0HP71QNFS\"}}</script>"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,607 @@
+import { FormEvent, useEffect, useState } from "react";
+
+const AMAZON_URL =
+  "https://www.amazon.com/SEC-Trivia-Book-Southeastern-institutions/dp/B0HP71QNFS";
+
+const questions = [
+  {
+    question: "In what year was the first SEC Championship Game played?",
+    choices: ["1989", "1992", "1996", "2001"],
+    answer: 1,
+  },
+  {
+    question: "The annual “Iron Bowl” is played between which two schools?",
+    choices: [
+      "Alabama & Auburn",
+      "Georgia & Florida",
+      "Ole Miss & Mississippi State",
+      "Texas & Texas A&M",
+    ],
+    answer: 0,
+  },
+  {
+    question: "Which two universities officially joined the SEC in 2024?",
+    choices: [
+      "Clemson & Florida State",
+      "Oklahoma & Texas",
+      "Miami & Louisville",
+      "Houston & Baylor",
+    ],
+    answer: 1,
+  },
+  {
+    question:
+      "Which city is the traditional host of the Georgia–Florida rivalry game?",
+    choices: ["Atlanta", "Nashville", "Jacksonville", "Birmingham"],
+    answer: 2,
+  },
+];
+
+const schools = [
+  ["AL", "Alabama"],
+  ["AR", "Arkansas"],
+  ["AU", "Auburn"],
+  ["FL", "Florida"],
+  ["GA", "Georgia"],
+  ["KY", "Kentucky"],
+  ["LS", "LSU"],
+  ["MS", "Mississippi State"],
+  ["MU", "Missouri"],
+  ["OK", "Oklahoma"],
+  ["OM", "Ole Miss"],
+  ["SC", "South Carolina"],
+  ["TN", "Tennessee"],
+  ["TX", "Texas"],
+  ["AM", "Texas A&M"],
+  ["VU", "Vanderbilt"],
+];
+
+const topics = [
+  {
+    number: "01",
+    title: "Legendary Rivalries",
+    copy: "From the Iron Bowl to the Red River Rivalry—know the stories behind the stakes.",
+  },
+  {
+    number: "02",
+    title: "Championship History",
+    copy: "Dynasties, title runs, upset wins, and the moments that shaped the conference.",
+  },
+  {
+    number: "03",
+    title: "Icons of the Game",
+    copy: "The coaches, players, and personalities who became part of SEC folklore.",
+  },
+  {
+    number: "04",
+    title: "Campus Traditions",
+    copy: "Fight songs, mascots, game-day rituals, and the pride unique to every school.",
+  },
+];
+
+const previews = [
+  {
+    kicker: "Rivalries",
+    title: "Border wars & bragging rights",
+    color: "#f4b942",
+    question: "Which rivalry trophy is known as the Golden Boot?",
+  },
+  {
+    kicker: "Traditions",
+    title: "Saturday starts here",
+    color: "#a9cee8",
+    question: "Which school begins game day with the Vol Walk?",
+  },
+  {
+    kicker: "Legends",
+    title: "Names that made history",
+    color: "#ef826c",
+    question: "Who was the SEC’s first Heisman Trophy winner?",
+  },
+];
+
+function Quiz() {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<number[]>([]);
+  const [copied, setCopied] = useState(false);
+  const finished = step === questions.length;
+  const score = answers.reduce(
+    (total, answer, index) =>
+      total + Number(answer === questions[index].answer),
+    0,
+  );
+
+  const answer = (choice: number) => {
+    setAnswers((current) => [...current, choice]);
+    window.setTimeout(() => setStep((current) => current + 1), 180);
+  };
+
+  const restart = () => {
+    setAnswers([]);
+    setStep(0);
+    setCopied(false);
+  };
+
+  const share = async () => {
+    const text = `I scored ${score}/${questions.length} on the SEC Trivia challenge. Think you can beat me?`;
+    if (navigator.share) {
+      await navigator.share({
+        title: "SEC Trivia Challenge",
+        text,
+        url: window.location.href,
+      });
+      return;
+    }
+    await navigator.clipboard.writeText(`${text} ${window.location.href}`);
+    setCopied(true);
+  };
+
+  return (
+    <div className="quiz-card">
+      {!finished ? (
+        <>
+          <div className="quiz-meta">
+            <span>
+              Question {step + 1} of {questions.length}
+            </span>
+            <span>{Math.round((step / questions.length) * 100)}% complete</span>
+          </div>
+          <div className="progress-track">
+            <span style={{ width: `${(step / questions.length) * 100}%` }} />
+          </div>
+          <h3>{questions[step].question}</h3>
+          <div className="answer-grid">
+            {questions[step].choices.map((choice, index) => (
+              <button key={choice} onClick={() => answer(index)}>
+                <span>{String.fromCharCode(65 + index)}</span>
+                {choice}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="result">
+          <p className="eyebrow">Final score</p>
+          <div className="score">
+            {score}
+            <span>/{questions.length}</span>
+          </div>
+          <h3>
+            {score === 4
+              ? "Certified SEC superfan."
+              : score >= 2
+                ? "You know your Saturdays."
+                : "Time to hit the film room."}
+          </h3>
+          <p>The full book has hundreds more questions waiting for you.</p>
+          <div className="result-actions">
+            <a
+              className="button button-gold"
+              href={AMAZON_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Get the full book <span>↗</span>
+            </a>
+            <button className="button button-outline-light" onClick={share}>
+              {copied ? "Link copied" : "Share score"}
+            </button>
+          </div>
+          <button className="restart" onClick={restart}>
+            Play again
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function App() {
+  const [preview, setPreview] = useState(0);
+  const [subscribed, setSubscribed] = useState(false);
+
+  useEffect(() => {
+    const revealItems = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-reveal]"),
+    );
+
+    if (!("IntersectionObserver" in window)) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    document.documentElement.classList.add("motion-ready");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -45px" },
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  const subscribe = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubscribed(true);
+    event.currentTarget.reset();
+  };
+
+  return (
+    <div className="site-shell">
+      <header className="topbar">
+        <a
+          className="wordmark-logo"
+          href="#top"
+          aria-label="Sky Blue Media home"
+        >
+          <img src="/sky-blue-media.jpeg" alt="Sky Blue Media" />
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#inside">Inside the book</a>
+          <a href="#schools">All 16 schools</a>
+        </nav>
+        <a
+          className="nav-buy"
+          href={AMAZON_URL}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Order now <span>↗</span>
+        </a>
+      </header>
+
+      <main id="top">
+        <section className="hero">
+          <div className="hero-copy hero-enter">
+            <p className="eyebrow">
+              <span /> For fans of the Southeastern Conference
+            </p>
+            <h1>
+              Think you know
+              <br />
+              the SEC? <em>Prove it.</em>
+            </h1>
+            <p className="hero-intro">
+              Hundreds of questions. Sixteen fanbases. One book made for the
+              loudest, proudest conference in college sports.
+            </p>
+            <div className="hero-actions">
+              <a
+                className="button button-gold"
+                href={AMAZON_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Buy now on Amazon <span>↗</span>
+              </a>
+              <a className="button button-outline" href="#quiz">
+                Try a sample quiz <span>↓</span>
+              </a>
+            </div>
+            <div className="highlights">
+              <div>
+                <strong>140</strong>
+                <span>pages of trivia</span>
+              </div>
+              <div>
+                <strong>16</strong>
+                <span>schools covered</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>tailgate ready</span>
+              </div>
+            </div>
+          </div>
+          <div
+            className="hero-visual hero-enter hero-enter-late"
+            aria-label="The SEC Trivia Book"
+          >
+            <div className="sun-ring ring-one" />
+            <div className="sun-ring ring-two" />
+            <div className="book-shadow" />
+            <div className="book">
+              <div className="book-pages" />
+              <img
+                src="/sec-trivia-cover.avif"
+                alt="Cover of The SEC Trivia Book"
+              />
+            </div>
+            <div className="book-sticker">
+              NEW
+              <br />
+              <span>2025</span>
+            </div>
+          </div>
+        </section>
+
+        <div className="ticker" aria-hidden="true">
+          <div>
+            RIVALRIES <i>•</i> CHAMPIONSHIPS <i>•</i> TRADITIONS <i>•</i>{" "}
+            LEGENDS <i>•</i> GAME DAY <i>•</i> RIVALRIES <i>•</i> CHAMPIONSHIPS
+          </div>
+        </div>
+
+        <section className="quiz-section" id="quiz">
+          <div className="section-heading light" data-reveal>
+            <div>
+              <p className="eyebrow">
+                <span /> Test your knowledge
+              </p>
+              <h2>
+                Four questions.
+                <br />
+                No timeouts.
+              </h2>
+            </div>
+            <p>
+              Think you can run the table? Take this quick warm-up before you
+              face the full book.
+            </p>
+          </div>
+          <div data-reveal>
+            <Quiz />
+          </div>
+        </section>
+
+        <section className="inside-section" id="inside">
+          <div className="section-heading" data-reveal>
+            <div>
+              <p className="eyebrow">
+                <span /> What’s inside
+              </p>
+              <h2>
+                Every page brings
+                <br />
+                the <em>heat.</em>
+              </h2>
+            </div>
+            <p>
+              Built for quick rounds and long debates, with questions that
+              travel across decades, campuses, and every corner of the
+              conference.
+            </p>
+          </div>
+          <div className="topic-grid" data-reveal>
+            {topics.map((topic) => (
+              <article key={topic.number}>
+                <span className="topic-number">{topic.number}</span>
+                <div
+                  className={`topic-art art-${topic.number}`}
+                  aria-hidden="true"
+                >
+                  <span>SEC</span>
+                </div>
+                <h3>{topic.title}</h3>
+                <p>{topic.copy}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="preview-section">
+          <div className="preview-copy" data-reveal>
+            <p className="eyebrow">
+              <span /> Look inside
+            </p>
+            <h2>
+              Open to any page.
+              <br />
+              Start a rivalry.
+            </h2>
+            <p>
+              Each chapter mixes fast facts, multiple choice, and
+              stump-your-friends questions—designed for passing around.
+            </p>
+            <div className="preview-controls">
+              <button
+                onClick={() =>
+                  setPreview((preview + previews.length - 1) % previews.length)
+                }
+                aria-label="Previous preview"
+              >
+                ←
+              </button>
+              <span>
+                {String(preview + 1).padStart(2, "0")} /{" "}
+                {String(previews.length).padStart(2, "0")}
+              </span>
+              <button
+                onClick={() => setPreview((preview + 1) % previews.length)}
+                aria-label="Next preview"
+              >
+                →
+              </button>
+            </div>
+          </div>
+          <div className="preview-stage" data-reveal>
+            <div
+              className="spread"
+              style={
+                { "--accent": previews[preview].color } as React.CSSProperties
+              }
+            >
+              <div className="page page-left">
+                <span className="page-label">{previews[preview].kicker}</span>
+                <h3>{previews[preview].title}</h3>
+                <div className="fact-number">
+                  {preview === 0 ? "127" : preview === 1 ? "16" : "1935"}
+                </div>
+                <p>
+                  {preview === 0
+                    ? "meetings and counting"
+                    : preview === 1
+                      ? "traditions, one for every school"
+                      : "the year the first Heisman was awarded"}
+                </p>
+                <span className="page-no">18</span>
+              </div>
+              <div className="page page-right">
+                <span className="small-rule">QUICK FIRE</span>
+                <h4>{previews[preview].question}</h4>
+                {[
+                  "A  Razorback Trophy",
+                  "B  Golden Boot",
+                  "C  Magnolia Cup",
+                ].map((item) => (
+                  <div className="fake-answer" key={item}>
+                    {item}
+                  </div>
+                ))}
+                <span className="page-no">19</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="schools-section" id="schools">
+          <div className="section-heading" data-reveal>
+            <div>
+              <p className="eyebrow">
+                <span /> All fanbases welcome
+              </p>
+              <h2>
+                Sixteen schools.
+                <br />
+                One conference.
+              </h2>
+            </div>
+            <p>
+              No matter your colors, your campus gets its moment. Every current
+              SEC member is represented.
+            </p>
+          </div>
+          <div className="school-grid" data-reveal>
+            {schools.map(([abbr, name], index) => (
+              <div className="school" key={name}>
+                <span className={`school-badge school-${index % 4}`}>
+                  {abbr}
+                </span>
+                <strong>{name}</strong>
+                <span className="school-arrow">↗</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="gift-section">
+          <div className="gift-visual" data-reveal>
+            <div className="field-lines" />
+            <img src="/sec-trivia-cover.avif" alt="" />
+            <div className="gift-card">
+              FOR: THE BIGGEST FAN YOU KNOW
+              <br />
+              <span>FROM: YOUR FAVORITE RIVAL</span>
+            </div>
+          </div>
+          <div className="gift-copy" data-reveal>
+            <p className="eyebrow">
+              <span /> Give better bragging rights
+            </p>
+            <h2>
+              The gift that gets
+              <br />
+              the whole table <em>talking.</em>
+            </h2>
+            <p>
+              Bring it to the tailgate, pass it around on the road trip, or wrap
+              it for the fan who already has every jersey.
+            </p>
+            <ul>
+              <li>
+                <span>01</span> A ready-made tailgate game
+              </li>
+              <li>
+                <span>02</span> Perfect for dads, grads, and alumni
+              </li>
+              <li>
+                <span>03</span> Pocket-sized bragging rights
+              </li>
+            </ul>
+            <a
+              className="button button-dark"
+              href={AMAZON_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Send one to a fan <span>↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section className="newsletter">
+          <div className="publisher" data-reveal>
+            <img src="/sky-blue-media.jpeg" alt="Sky Blue Media" />
+            <div>
+              <p className="eyebrow">
+                <span /> About the publisher
+              </p>
+              <h2>
+                Sports stories.
+                <br />
+                Made to be shared.
+              </h2>
+              <p>
+                Sky Blue Media creates books that connect fans, spark
+                conversations, and keep the best stories in sports alive.
+              </p>
+            </div>
+          </div>
+          <div className="signup" data-reveal>
+            <p className="eyebrow">The College Trivia Books series</p>
+            <h3>Be first in line for the next release.</h3>
+            <form onSubmit={subscribe}>
+              <label className="sr-only" htmlFor="email">
+                Email address
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                placeholder="Your email address"
+              />
+              <button type="submit">
+                {subscribed ? "You’re on the list" : "Keep me posted"}{" "}
+                <span>→</span>
+              </button>
+            </form>
+            <small>
+              No spam. Just new books, smart questions, and occasional bragging
+              rights.
+            </small>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="footer-title">THE SEC TRIVIA BOOK</div>
+        <div className="footer-bottom">
+          <span>© 2025 Sky Blue Media</span>
+          <span>For fans, by fans.</span>
+          <a href={AMAZON_URL} target="_blank" rel="noreferrer">
+            Amazon ↗
+          </a>
+        </div>
+      </footer>
+
+      <div className="mobile-cta">
+        <div>
+          <small>The SEC Trivia Book</small>
+          <strong>Available on Amazon</strong>
+        </div>
+        <a href={AMAZON_URL} target="_blank" rel="noreferrer">
+          Order now ↗
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export default App;
