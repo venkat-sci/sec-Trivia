@@ -5,6 +5,9 @@
   "robots": {
     "index": true
   },
+  "icons": {
+    "icon": "/favicon.svg"
+  },
   "openGraph": {
     "image": "/sec-trivia-cover.avif"
   },
