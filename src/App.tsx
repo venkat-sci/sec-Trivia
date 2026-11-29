@@ -317,7 +317,7 @@ function App() {
             <div className="book-sticker">
               NEW
               <br />
-              <span>2025</span>
+              <span>2026</span>
             </div>
           </div>
         </section>
@@ -583,7 +583,7 @@ function App() {
       <footer>
         <div className="footer-title">THE SEC TRIVIA BOOK</div>
         <div className="footer-bottom">
-          <span>© 2025 Sky Blue Media</span>
+          <span>© 2026 Sky Blue Media</span>
           <span>For fans, by fans.</span>
           <a href={AMAZON_URL} target="_blank" rel="noreferrer">
             Amazon ↗
