@@ -97,6 +97,7 @@ const previews = [
 function Quiz() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
+  const [selected, setSelected] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
   const finished = step === questions.length;
   const score = answers.reduce(
@@ -106,8 +107,13 @@ function Quiz() {
   );
 
   const answer = (choice: number) => {
-    setAnswers((current) => [...current, choice]);
-    window.setTimeout(() => setStep((current) => current + 1), 180);
+    if (selected !== null) return;
+    setSelected(choice);
+    window.setTimeout(() => {
+      setAnswers((current) => [...current, choice]);
+      setSelected(null);
+      setStep((current) => current + 1);
+    }, 800);
   };
 
   const restart = () => {
@@ -145,12 +151,30 @@ function Quiz() {
           </div>
           <h3>{questions[step].question}</h3>
           <div className="answer-grid">
-            {questions[step].choices.map((choice, index) => (
-              <button key={choice} onClick={() => answer(index)}>
-                <span>{String.fromCharCode(65 + index)}</span>
-                {choice}
-              </button>
-            ))}
+            {questions[step].choices.map((choice, index) => {
+              const isSelected = selected === index;
+              const isCorrectAnswer = questions[step].answer === index;
+              const showCorrect = selected !== null && isCorrectAnswer;
+              const showWrong = isSelected && !isCorrectAnswer;
+              const className = showWrong
+                ? "wrong"
+                : showCorrect
+                  ? "correct"
+                  : isSelected
+                    ? "selected"
+                    : "";
+              return (
+                <button
+                  key={choice}
+                  onClick={() => answer(index)}
+                  disabled={selected !== null}
+                  className={className}
+                >
+                  <span>{String.fromCharCode(65 + index)}</span>
+                  {choice}
+                </button>
+              );
+            })}
           </div>
         </>
       ) : (
