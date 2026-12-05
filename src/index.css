@@ -78,7 +78,7 @@ h1 em, h2 em { color: var(--royal); font-style: normal; }
 .ticker { background: var(--gold); border-block: 2px solid var(--ink); overflow: hidden; white-space: nowrap; transform: rotate(-1deg) scale(1.02); position: relative; z-index: 5; }
 .ticker div { font: 800 15px 'Roboto Slab'; letter-spacing: .1em; padding: 14px 0; animation: drift 24s linear infinite; }
 .ticker i { font-style: normal; margin: 0 28px; color: var(--royal); }
-@keyframes drift { to { transform: translateX(-40%); } }
+@keyframes drift { to { transform: translateX(-50%); } }
 
 .quiz-section { background: var(--navy); color: white; padding: 120px max(8vw, 40px); }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; max-width: 1260px; margin: 0 auto 60px; }

@@ -82,21 +82,15 @@ const topics = [
 const previews = [
   {
     kicker: "Rivalries",
-    title: "Border wars & bragging rights",
+    title: "Famous Fans",
     color: "#f4b942",
     question: "Which rivalry trophy is known as the Golden Boot?",
   },
   {
     kicker: "Traditions",
-    title: "Saturday starts here",
+    title: "Famous Fans",
     color: "#a9cee8",
     question: "Which school begins game day with the Vol Walk?",
-  },
-  {
-    kicker: "Legends",
-    title: "Names that made history",
-    color: "#ef826c",
-    question: "Who was the SEC’s first Heisman Trophy winner?",
   },
 ];
 
@@ -325,7 +319,8 @@ function App() {
         <div className="ticker" aria-hidden="true">
           <div>
             RIVALRIES <i>•</i> CHAMPIONSHIPS <i>•</i> TRADITIONS <i>•</i>{" "}
-            LEGENDS <i>•</i> GAME DAY <i>•</i> RIVALRIES <i>•</i> CHAMPIONSHIPS
+            LEGENDS <i>•</i> GAME DAY <i>•</i> RIVALRIES <i>•</i> CHAMPIONSHIPS <i>•</i> TRADITIONS <i>•</i>{" "}
+            LEGENDS <i>•</i> GAME DAY
           </div>
         </div>
 
