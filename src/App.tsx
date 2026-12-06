@@ -217,6 +217,30 @@ function Quiz() {
 function App() {
   const [preview, setPreview] = useState(0);
   const [subscribed, setSubscribed] = useState(false);
+  const [openSchool, setOpenSchool] = useState<number | null>(null);
+
+  const schoolQuestions: Record<string, { question: string; choices: string[]; answer: number }> = {
+    TX: {
+      question: "What Texas grad played Davy Crockett and Daniel Boone?",
+      choices: ["Matthew McConaughey", "Earl Campbell", "Fess Parker", "Wes Anderson"],
+      answer: 2,
+    },
+    AL: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    AR: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    AU: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    FL: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    GA: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    KY: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    LS: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    MS: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    MU: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    OK: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    OM: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    SC: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    TN: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    AM: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    VU: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+  };
 
   useEffect(() => {
     const revealItems = Array.from(
@@ -457,7 +481,7 @@ function App() {
                   {preview === 0
                     ? "meetings and counting"
                     : preview === 1
-                      ? "traditions, one for every school"
+                      ? "Do you know all the famous fans from your school?"
                       : "the year the first Heisman was awarded"}
                 </p>
                 <span className="page-no">18</span>
@@ -498,17 +522,53 @@ function App() {
             </p>
           </div>
           <div className="school-grid" data-reveal>
-            {schools.map(([abbr, name], index) => (
-              <div className="school" key={name}>
-                <span className={`school-badge school-${index % 4}`}>
-                  {abbr}
-                </span>
-                <strong>{name}</strong>
-                <span className="school-arrow">↗</span>
-              </div>
-            ))}
+            {schools.map(([abbr, name], index) => {
+              const q = schoolQuestions[abbr];
+              return (
+                <div
+                  className="school"
+                  key={name}
+                  onClick={() => setOpenSchool(index)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === "Enter" && setOpenSchool(index)}
+                >
+                  <span className={`school-badge school-${index % 4}`}>{abbr}</span>
+                  <strong>{name}</strong>
+                  <span className="school-arrow">↗</span>
+                </div>
+              );
+            })}
           </div>
         </section>
+
+        {openSchool !== null && (
+          <div className="school-popup-overlay" onClick={() => setOpenSchool(null)}>
+            <div className="school-popup" onClick={(e) => e.stopPropagation()}>
+              <button className="school-popup-close" onClick={() => setOpenSchool(null)}>
+                ✕
+              </button>
+              <strong>
+                {schools[openSchool][0]} — {schools[openSchool][1]}
+              </strong>
+              <h3>{schoolQuestions[schools[openSchool][0]].question}</h3>
+              <div className="school-popup-answers">
+                {schoolQuestions[schools[openSchool][0]].choices.map((choice, i) => (
+                  <button
+                    key={i}
+                    className="school-popup-answer"
+                    onClick={() => {
+                      const correct = i === schoolQuestions[schools[openSchool][0]].answer;
+                      alert(correct ? "Correct! 🎉" : "Not quite — try again.");
+                    }}
+                  >
+                    <span>{String.fromCharCode(65 + i)}</span> {choice}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
 
         <section className="gift-section">
           <div className="gift-visual" data-reveal>
@@ -600,7 +660,7 @@ function App() {
       </main>
 
       <footer>
-        <div className="footer-title">THE SEC TRIVIA BOOK</div>
+        <div className="footer-title footer-title-brand">SKY BLUE MEDIA</div>
         <div className="footer-bottom">
           <span>© 2026 Sky Blue Media</span>
           <span>For fans, by fans.</span>

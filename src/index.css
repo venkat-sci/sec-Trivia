@@ -187,6 +187,73 @@ h1 em, h2 em { color: var(--royal); font-style: normal; }
 .school strong { font-size: 13px; }
 .school-arrow { margin-left: auto; color: #9a9b9d; }
 
+.school-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 23, 34, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: 24px;
+}
+.school-popup {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  box-shadow: 12px 12px 0 var(--gold);
+  padding: 32px;
+  max-width: 460px;
+  width: 100%;
+  position: relative;
+  border-radius: 6px;
+}
+.school-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  font: 900 20px 'Roboto Slab';
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1;
+}
+.school-popup strong {
+  display: block;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--royal);
+  margin-bottom: 10px;
+}
+.school-popup h3 {
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+.school-popup-answers {
+  display: grid;
+  gap: 10px;
+}
+.school-popup-answer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #d8d5cc;
+  padding: 12px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.school-popup-answer:hover { background: var(--sky); border-color: var(--royal); }
+.school-popup-answer span {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border: 1px solid #b8b6ae;
+  font: 800 13px 'Roboto Slab';
+  background: white;
+}
+
 .gift-section { display: grid; grid-template-columns: 1fr 1fr; min-height: 720px; }
 .gift-visual { background: var(--royal); display: grid; place-items: center; position: relative; overflow: hidden; }
 .field-lines { position: absolute; inset: 9%; border: 1px solid rgba(255,255,255,.3); }
@@ -221,6 +288,7 @@ h1 em, h2 em { color: var(--royal); font-style: normal; }
 
 footer { background: var(--ink); color: white; padding: 80px max(5vw, 30px) 30px; }
 .footer-title { color: var(--gold); font: 900 clamp(46px, 8.2vw, 130px)/.85 'Roboto Slab'; text-align: center; letter-spacing: -.06em; white-space: nowrap; }
+.footer-title-brand { color: var(--sky); font: 900 clamp(46px, 8.2vw, 130px)/.85 'Roboto Slab'; text-align: center; letter-spacing: -.06em; white-space: nowrap; }
 .footer-bottom { display: flex; justify-content: space-between; border-top: 1px solid #3b3f48; margin-top: 65px; padding-top: 25px; color: #999fa9; text-transform: uppercase; letter-spacing: .08em; font-size: 9px; }
 .footer-bottom a { color: var(--gold); text-decoration: none; }
 .mobile-cta { display: none; }
