@@ -84,7 +84,7 @@ const previews = [
     kicker: "Rivalries",
     title: "Famous Fans",
     color: "#f4b942",
-    question: "Which rivalry trophy is known as the Golden Boot?",
+    question: "What Texas grad played Davy Crockett and Daniel Boone?",
   },
   {
     kicker: "Traditions",
@@ -219,27 +219,95 @@ function App() {
   const [subscribed, setSubscribed] = useState(false);
   const [openSchool, setOpenSchool] = useState<number | null>(null);
 
-  const schoolQuestions: Record<string, { question: string; choices: string[]; answer: number }> = {
+  const schoolQuestions: Record<
+    string,
+    { question: string; choices: string[]; answer: number }
+  > = {
     TX: {
       question: "What Texas grad played Davy Crockett and Daniel Boone?",
-      choices: ["Matthew McConaughey", "Earl Campbell", "Fess Parker", "Wes Anderson"],
+      choices: [
+        "Matthew McConaughey",
+        "Earl Campbell",
+        "Fess Parker",
+        "Wes Anderson",
+      ],
       answer: 2,
     },
-    AL: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    AR: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    AU: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    FL: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    GA: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    KY: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    LS: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    MS: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    MU: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    OK: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    OM: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    SC: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    TN: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    AM: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
-    VU: { question: "Coming soon — your school's trivia question.", choices: ["A", "B", "C", "D"], answer: 0 },
+    AL: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    AR: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    AU: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    FL: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    GA: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    KY: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    LS: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    MS: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    MU: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    OK: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    OM: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    SC: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    TN: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    AM: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
+    VU: {
+      question: "Coming soon — your school's trivia question.",
+      choices: ["A", "B", "C", "D"],
+      answer: 0,
+    },
   };
 
   useEffect(() => {
@@ -367,8 +435,8 @@ function App() {
         <div className="ticker" aria-hidden="true">
           <div>
             RIVALRIES <i>•</i> CHAMPIONSHIPS <i>•</i> TRADITIONS <i>•</i>{" "}
-            LEGENDS <i>•</i> GAME DAY <i>•</i> RIVALRIES <i>•</i> CHAMPIONSHIPS <i>•</i> TRADITIONS <i>•</i>{" "}
-            LEGENDS <i>•</i> GAME DAY
+            LEGENDS <i>•</i> GAME DAY <i>•</i> RIVALRIES <i>•</i> CHAMPIONSHIPS{" "}
+            <i>•</i> TRADITIONS <i>•</i> LEGENDS <i>•</i> GAME DAY
           </div>
         </div>
 
@@ -490,9 +558,10 @@ function App() {
                 <span className="small-rule">QUICK FIRE</span>
                 <h4>{previews[preview].question}</h4>
                 {[
-                  "A  Razorback Trophy",
-                  "B  Golden Boot",
-                  "C  Magnolia Cup",
+                  "A  Matthew McConaughey",
+                  "B  Earl Campbell",
+                  "C  Fess Parker",
+                  "D  Wes Anderson",
                 ].map((item) => (
                   <div className="fake-answer" key={item}>
                     {item}
@@ -533,7 +602,9 @@ function App() {
                   tabIndex={0}
                   onKeyDown={(e) => e.key === "Enter" && setOpenSchool(index)}
                 >
-                  <span className={`school-badge school-${index % 4}`}>{abbr}</span>
+                  <span className={`school-badge school-${index % 4}`}>
+                    {abbr}
+                  </span>
                   <strong>{name}</strong>
                   <span className="school-arrow">↗</span>
                 </div>
@@ -543,9 +614,15 @@ function App() {
         </section>
 
         {openSchool !== null && (
-          <div className="school-popup-overlay" onClick={() => setOpenSchool(null)}>
+          <div
+            className="school-popup-overlay"
+            onClick={() => setOpenSchool(null)}
+          >
             <div className="school-popup" onClick={(e) => e.stopPropagation()}>
-              <button className="school-popup-close" onClick={() => setOpenSchool(null)}>
+              <button
+                className="school-popup-close"
+                onClick={() => setOpenSchool(null)}
+              >
                 ✕
               </button>
               <strong>
@@ -553,18 +630,23 @@ function App() {
               </strong>
               <h3>{schoolQuestions[schools[openSchool][0]].question}</h3>
               <div className="school-popup-answers">
-                {schoolQuestions[schools[openSchool][0]].choices.map((choice, i) => (
-                  <button
-                    key={i}
-                    className="school-popup-answer"
-                    onClick={() => {
-                      const correct = i === schoolQuestions[schools[openSchool][0]].answer;
-                      alert(correct ? "Correct! 🎉" : "Not quite — try again.");
-                    }}
-                  >
-                    <span>{String.fromCharCode(65 + i)}</span> {choice}
-                  </button>
-                ))}
+                {schoolQuestions[schools[openSchool][0]].choices.map(
+                  (choice, i) => (
+                    <button
+                      key={i}
+                      className="school-popup-answer"
+                      onClick={() => {
+                        const correct =
+                          i === schoolQuestions[schools[openSchool][0]].answer;
+                        alert(
+                          correct ? "Correct! 🎉" : "Not quite — try again.",
+                        );
+                      }}
+                    >
+                      <span>{String.fromCharCode(65 + i)}</span> {choice}
+                    </button>
+                  ),
+                )}
               </div>
             </div>
           </div>
