@@ -1,7 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 
-const AMAZON_URL =
-  "https://www.amazon.com/SEC-Trivia-Book-Southeastern-institutions/dp/B0HP71QNFS";
+const AMAZON_URL = "https://www.amazon.com/SEC-Trivia-Book-Southeastern-institutions/dp/B0HP71QNFS";
 
 const questions = [
   {
@@ -30,8 +29,7 @@ const questions = [
     answer: 1,
   },
   {
-    question:
-      "Which city is the traditional host of the Georgia–Florida rivalry game?",
+    question: "Which city is the traditional host of the Georgia–Florida rivalry game?",
     choices: ["Atlanta", "Nashville", "Jacksonville", "Birmingham"],
     answer: 2,
   },
@@ -101,8 +99,7 @@ function Quiz() {
   const [copied, setCopied] = useState(false);
   const finished = step === questions.length;
   const score = answers.reduce(
-    (total, answer, index) =>
-      total + Number(answer === questions[index].answer),
+    (total, answer, index) => total + Number(answer === questions[index].answer),
     0,
   );
 
@@ -193,12 +190,7 @@ function Quiz() {
           </h3>
           <p>The full book has hundreds more questions waiting for you.</p>
           <div className="result-actions">
-            <a
-              className="button button-gold"
-              href={AMAZON_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="button button-gold" href={AMAZON_URL} target="_blank" rel="noreferrer">
               Get the full book <span>↗</span>
             </a>
             <button className="button button-outline-light" onClick={share}>
@@ -218,19 +210,15 @@ function App() {
   const [preview, setPreview] = useState(0);
   const [subscribed, setSubscribed] = useState(false);
   const [openSchool, setOpenSchool] = useState<number | null>(null);
+  const [schoolFeedback, setSchoolFeedback] = useState<{
+    correct: boolean;
+    index: number;
+  } | null>(null);
 
-  const schoolQuestions: Record<
-    string,
-    { question: string; choices: string[]; answer: number }
-  > = {
+  const schoolQuestions: Record<string, { question: string; choices: string[]; answer: number }> = {
     TX: {
       question: "What Texas grad played Davy Crockett and Daniel Boone?",
-      choices: [
-        "Matthew McConaughey",
-        "Earl Campbell",
-        "Fess Parker",
-        "Wes Anderson",
-      ],
+      choices: ["Matthew McConaughey", "Earl Campbell", "Fess Parker", "Wes Anderson"],
       answer: 2,
     },
     AL: {
@@ -311,9 +299,7 @@ function App() {
   };
 
   useEffect(() => {
-    const revealItems = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-reveal]"),
-    );
+    const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
 
     if (!("IntersectionObserver" in window)) {
       revealItems.forEach((item) => item.classList.add("is-visible"));
@@ -346,23 +332,15 @@ function App() {
   return (
     <div className="site-shell">
       <header className="topbar">
-        <a
-          className="wordmark-logo"
-          href="#top"
-          aria-label="Sky Blue Media home"
-        >
+        <a className="wordmark-logo" href="#top" aria-label="Sky Blue Media home">
           <img src="/sky-blue-media.jpeg" alt="Sky Blue Media" />
         </a>
         <nav aria-label="Main navigation">
           <a href="#inside">Inside the book</a>
           <a href="#schools">All 16 schools</a>
+          <a href="#contact">Contact</a>
         </nav>
-        <a
-          className="nav-buy"
-          href={AMAZON_URL}
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a className="nav-buy" href={AMAZON_URL} target="_blank" rel="noreferrer">
           Order now <span>↗</span>
         </a>
       </header>
@@ -379,16 +357,11 @@ function App() {
               the SEC? <em>Prove it.</em>
             </h1>
             <p className="hero-intro">
-              Hundreds of questions. Sixteen fanbases. One book made for the
-              loudest, proudest conference in college sports.
+              Hundreds of questions. Sixteen fanbases. One book made for the loudest, proudest
+              conference in college sports.
             </p>
             <div className="hero-actions">
-              <a
-                className="button button-gold"
-                href={AMAZON_URL}
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a className="button button-gold" href={AMAZON_URL} target="_blank" rel="noreferrer">
                 Buy now on Amazon <span>↗</span>
               </a>
               <a className="button button-outline" href="#quiz">
@@ -410,19 +383,13 @@ function App() {
               </div>
             </div>
           </div>
-          <div
-            className="hero-visual hero-enter hero-enter-late"
-            aria-label="The SEC Trivia Book"
-          >
+          <div className="hero-visual hero-enter hero-enter-late" aria-label="The SEC Trivia Book">
             <div className="sun-ring ring-one" />
             <div className="sun-ring ring-two" />
             <div className="book-shadow" />
             <div className="book">
               <div className="book-pages" />
-              <img
-                src="/sec-trivia-cover.avif"
-                alt="Cover of The SEC Trivia Book"
-              />
+              <img src="/sec-trivia-cover.avif" alt="Cover of The SEC Trivia Book" />
             </div>
             <div className="book-sticker">
               NEW
@@ -434,9 +401,9 @@ function App() {
 
         <div className="ticker" aria-hidden="true">
           <div>
-            RIVALRIES <i>•</i> CHAMPIONSHIPS <i>•</i> TRADITIONS <i>•</i>{" "}
-            LEGENDS <i>•</i> GAME DAY <i>•</i> RIVALRIES <i>•</i> CHAMPIONSHIPS{" "}
-            <i>•</i> TRADITIONS <i>•</i> LEGENDS <i>•</i> GAME DAY
+            RIVALRIES <i>•</i> CHAMPIONSHIPS <i>•</i> TRADITIONS <i>•</i> LEGENDS <i>•</i> GAME DAY{" "}
+            <i>•</i> RIVALRIES <i>•</i> CHAMPIONSHIPS <i>•</i> TRADITIONS <i>•</i> LEGENDS <i>•</i>{" "}
+            GAME DAY
           </div>
         </div>
 
@@ -453,8 +420,7 @@ function App() {
               </h2>
             </div>
             <p>
-              Think you can run the table? Take this quick warm-up before you
-              face the full book.
+              Think you can run the table? Take this quick warm-up before you face the full book.
             </p>
           </div>
           <div data-reveal>
@@ -475,19 +441,15 @@ function App() {
               </h2>
             </div>
             <p>
-              Built for quick rounds and long debates, with questions that
-              travel across decades, campuses, and every corner of the
-              conference.
+              Built for quick rounds and long debates, with questions that travel across decades,
+              campuses, and every corner of the conference.
             </p>
           </div>
           <div className="topic-grid" data-reveal>
             {topics.map((topic) => (
               <article key={topic.number}>
                 <span className="topic-number">{topic.number}</span>
-                <div
-                  className={`topic-art art-${topic.number}`}
-                  aria-hidden="true"
-                >
+                <div className={`topic-art art-${topic.number}`} aria-hidden="true">
                   <span>SEC</span>
                 </div>
                 <h3>{topic.title}</h3>
@@ -508,21 +470,18 @@ function App() {
               Start a rivalry.
             </h2>
             <p>
-              Each chapter mixes fast facts, multiple choice, and
-              stump-your-friends questions—designed for passing around.
+              Each chapter mixes fast facts, multiple choice, and stump-your-friends
+              questions—designed for passing around.
             </p>
             <div className="preview-controls">
               <button
-                onClick={() =>
-                  setPreview((preview + previews.length - 1) % previews.length)
-                }
+                onClick={() => setPreview((preview + previews.length - 1) % previews.length)}
                 aria-label="Previous preview"
               >
                 ←
               </button>
               <span>
-                {String(preview + 1).padStart(2, "0")} /{" "}
-                {String(previews.length).padStart(2, "0")}
+                {String(preview + 1).padStart(2, "0")} / {String(previews.length).padStart(2, "0")}
               </span>
               <button
                 onClick={() => setPreview((preview + 1) % previews.length)}
@@ -535,9 +494,7 @@ function App() {
           <div className="preview-stage" data-reveal>
             <div
               className="spread"
-              style={
-                { "--accent": previews[preview].color } as React.CSSProperties
-              }
+              style={{ "--accent": previews[preview].color } as React.CSSProperties}
             >
               <div className="page page-left">
                 <span className="page-label">{previews[preview].kicker}</span>
@@ -586,8 +543,8 @@ function App() {
               </h2>
             </div>
             <p>
-              No matter your colors, your campus gets its moment. Every current
-              SEC member is represented.
+              No matter your colors, your campus gets its moment. Every current SEC member is
+              represented.
             </p>
           </div>
           <div className="school-grid" data-reveal>
@@ -602,9 +559,7 @@ function App() {
                   tabIndex={0}
                   onKeyDown={(e) => e.key === "Enter" && setOpenSchool(index)}
                 >
-                  <span className={`school-badge school-${index % 4}`}>
-                    {abbr}
-                  </span>
+                  <span className={`school-badge school-${index % 4}`}>{abbr}</span>
                   <strong>{name}</strong>
                   <span className="school-arrow">↗</span>
                 </div>
@@ -616,12 +571,18 @@ function App() {
         {openSchool !== null && (
           <div
             className="school-popup-overlay"
-            onClick={() => setOpenSchool(null)}
+            onClick={() => {
+              setOpenSchool(null);
+              setSchoolFeedback(null);
+            }}
           >
             <div className="school-popup" onClick={(e) => e.stopPropagation()}>
               <button
                 className="school-popup-close"
-                onClick={() => setOpenSchool(null)}
+                onClick={() => {
+                  setOpenSchool(null);
+                  setSchoolFeedback(null);
+                }}
               >
                 ✕
               </button>
@@ -630,24 +591,35 @@ function App() {
               </strong>
               <h3>{schoolQuestions[schools[openSchool][0]].question}</h3>
               <div className="school-popup-answers">
-                {schoolQuestions[schools[openSchool][0]].choices.map(
-                  (choice, i) => (
+                {schoolQuestions[schools[openSchool][0]].choices.map((choice, i) => {
+                  const isCorrect = i === schoolQuestions[schools[openSchool][0]].answer;
+                  const isSelected = schoolFeedback?.index === i;
+                  const showSuccess = isSelected && isCorrect;
+                  const showError = isSelected && !isCorrect;
+
+                  return (
                     <button
                       key={i}
-                      className="school-popup-answer"
+                      className={`school-popup-answer ${showSuccess ? "correct" : showError ? "wrong" : ""}`}
+                      disabled={schoolFeedback?.correct}
                       onClick={() => {
-                        const correct =
-                          i === schoolQuestions[schools[openSchool][0]].answer;
-                        alert(
-                          correct ? "Correct! 🎉" : "Not quite — try again.",
-                        );
+                        setSchoolFeedback({ correct: isCorrect, index: i });
                       }}
                     >
                       <span>{String.fromCharCode(65 + i)}</span> {choice}
                     </button>
-                  ),
-                )}
+                  );
+                })}
               </div>
+              {schoolFeedback && (
+                <div
+                  className={`school-popup-feedback ${schoolFeedback.correct ? "success" : "error"}`}
+                >
+                  {schoolFeedback.correct
+                    ? "Correct! 🎉 That's impressive knowledge."
+                    : "Not quite — try another answer."}
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -672,8 +644,8 @@ function App() {
               the whole table <em>talking.</em>
             </h2>
             <p>
-              Bring it to the tailgate, pass it around on the road trip, or wrap
-              it for the fan who already has every jersey.
+              Bring it to the tailgate, pass it around on the road trip, or wrap it for the fan who
+              already has every jersey.
             </p>
             <ul>
               <li>
@@ -686,12 +658,7 @@ function App() {
                 <span>03</span> Pocket-sized bragging rights
               </li>
             </ul>
-            <a
-              className="button button-dark"
-              href={AMAZON_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="button button-dark" href={AMAZON_URL} target="_blank" rel="noreferrer">
               Send one to a fan <span>↗</span>
             </a>
           </div>
@@ -710,8 +677,8 @@ function App() {
                 Made to be shared.
               </h2>
               <p>
-                Sky Blue Media creates books that connect fans, spark
-                conversations, and keep the best stories in sports alive.
+                Sky Blue Media creates books that connect fans, spark conversations, and keep the
+                best stories in sports alive.
               </p>
             </div>
           </div>
@@ -722,23 +689,41 @@ function App() {
               <label className="sr-only" htmlFor="email">
                 Email address
               </label>
-              <input
-                id="email"
-                type="email"
-                required
-                placeholder="Your email address"
-              />
+              <input id="email" type="email" required placeholder="Your email address" />
               <button type="submit">
-                {subscribed ? "You’re on the list" : "Keep me posted"}{" "}
-                <span>→</span>
+                {subscribed ? "You’re on the list" : "Keep me posted"} <span>→</span>
               </button>
             </form>
-            <small>
-              No spam. Just new books, smart questions, and occasional bragging
-              rights.
-            </small>
+            <small>No spam. Just new books, smart questions, and occasional bragging rights.</small>
           </div>
         </section>
+
+        <section className="contact-section" id="contact">
+          <div className="contact-content" data-reveal>
+            <p className="eyebrow">
+              <span /> Get in touch
+            </p>
+            <h2>
+              Have questions?
+              <br />
+              We'd love to <em>hear from you.</em>
+            </h2>
+            <p>
+              Whether you're a bookstore looking to stock our titles, a fan with a trivia
+              suggestion, or just want to say hello—drop us a line.
+            </p>
+            <a className="button button-gold" href="mailto:Stebla@skybluemedia2026.com">
+              Email us <span>→</span>
+            </a>
+            <p className="contact-email">
+              <strong>Stebla@skybluemedia2026.com</strong>
+            </p>
+          </div>
+        </section>
+
+        <div className="contact-separator" data-reveal>
+          <div className="separator-line" />
+        </div>
       </main>
 
       <footer>
