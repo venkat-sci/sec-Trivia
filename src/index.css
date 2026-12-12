@@ -82,6 +82,11 @@
   display: flex;
   gap: 35px;
 }
+.topbar a.nav-buy {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
 .topbar nav a {
   color: #4a4b4d;
   text-decoration: none;
@@ -298,12 +303,7 @@ h2 em {
   top: 5px;
   bottom: -11px;
   width: 15px;
-  background: repeating-linear-gradient(
-    90deg,
-    #ece6d8 0,
-    #ece6d8 2px,
-    #b9b3a8 3px
-  );
+  background: repeating-linear-gradient(90deg, #ece6d8 0, #ece6d8 2px, #b9b3a8 3px);
   transform: skewY(-39deg);
   transform-origin: right;
   z-index: -1;
@@ -762,11 +762,7 @@ h2 em {
 }
 .page-left {
   border-right: 1px solid #c8c5bc;
-  background-image: linear-gradient(
-    90deg,
-    transparent 95%,
-    rgba(0, 0, 0, 0.05)
-  );
+  background-image: linear-gradient(90deg, transparent 95%, rgba(0, 0, 0, 0.05));
 }
 .page-right {
   background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.04), transparent 5%);
@@ -1308,13 +1304,26 @@ footer {
   .topbar {
     height: 66px;
     padding-inline: 18px;
+    justify-content: center;
+  }
+  .topbar a {
+    display: none;
+  }
+  .topbar a.wordmark-logo {
+    display: block;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .topbar nav {
+    display: none;
+  }
+  .topbar a.nav-buy {
+    display: none;
   }
   .wordmark-logo {
     width: 104px;
     height: 46px;
-  }
-  .nav-buy {
-    display: none;
   }
   .hero {
     display: flex;
