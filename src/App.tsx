@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
+import { Helmet } from 'react-helmet-async';
 
 const AMAZON_URL = "https://www.amazon.com/SEC-Trivia-Book-Southeastern-institutions/dp/B0HP71QNFS";
 
@@ -215,6 +216,11 @@ function App() {
     index: number;
   } | null>(null);
 
+  // Generate dynamic SEO title based on active section
+  const getSEOTitle = () => {
+    return "The SEC Trivia Book - Test Your Knowledge of College Football";
+  };
+
   const schoolQuestions: Record<string, { question: string; choices: string[]; answer: number }> = {
     TX: {
       question: "What Texas grad played Davy Crockett and Daniel Boone?",
@@ -330,20 +336,31 @@ function App() {
   };
 
   return (
-    <div className="site-shell">
-      <header className="topbar">
-        <a className="wordmark-logo" href="#top" aria-label="Sky Blue Media home">
-          <img src="/sky-blue-media.jpeg" alt="Sky Blue Media" />
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#inside">Inside the book</a>
-          <a href="#schools">All 16 schools</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a className="nav-buy" href={AMAZON_URL} target="_blank" rel="noreferrer">
-          Order now <span>↗</span>
-        </a>
-      </header>
+    <>
+      <Helmet>
+        <title>{getSEOTitle()}</title>
+        <meta name="description" content="Hundreds of trivia questions about the Southeastern Conference. Test your knowledge of rivalries, championships, legends, and traditions from all 16 SEC schools." />
+        <meta property="og:title" content="The SEC Trivia Book" />
+        <meta property="og:description" content="Test your knowledge of the SEC with hundreds of trivia questions about rivalries, championships, and traditions." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://sectriviabook.com/" />
+        <meta property="og:image" content="https://sectriviabook.com/sec-trivia-cover.avif" />
+      </Helmet>
+
+      <div className="site-shell">
+        <header className="topbar">
+          <a className="wordmark-logo" href="#top" aria-label="Sky Blue Media home">
+            <img src="/sky-blue-media.jpeg" alt="Sky Blue Media" />
+          </a>
+          <nav aria-label="Main navigation">
+            <a href="#inside">Inside the book</a>
+            <a href="#schools">All 16 schools</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <a className="nav-buy" href={AMAZON_URL} target="_blank" rel="noreferrer">
+            Order now <span>↗</span>
+          </a>
+        </header>
 
       <main id="top">
         <section className="hero">
@@ -747,7 +764,8 @@ function App() {
         </a>
       </div>
     </div>
-  );
+  </>
+);
 }
 
 export default App;
