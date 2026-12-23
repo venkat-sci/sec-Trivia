@@ -83,15 +83,9 @@ const topics = [
 const previews = [
   {
     kicker: "Rivalries",
-    title: "Famous Fans",
+    title: "",
     color: "#f4b942",
     question: "What Texas grad played Davy Crockett and Daniel Boone?",
-  },
-  {
-    kicker: "Traditions",
-    title: "Famous Fans",
-    color: "#a9cee8",
-    question: "Which school begins game day with the Vol Walk?",
   },
 ];
 
@@ -543,28 +537,6 @@ function App() {
                 Each chapter mixes fast facts, multiple choice, and
                 stump-your-friends questions—designed for passing around.
               </p>
-              <div className="preview-controls">
-                <button
-                  onClick={() =>
-                    setPreview(
-                      (preview + previews.length - 1) % previews.length,
-                    )
-                  }
-                  aria-label="Previous preview"
-                >
-                  ←
-                </button>
-                <span>
-                  {String(preview + 1).padStart(2, "0")} /{" "}
-                  {String(previews.length).padStart(2, "0")}
-                </span>
-                <button
-                  onClick={() => setPreview((preview + 1) % previews.length)}
-                  aria-label="Next preview"
-                >
-                  →
-                </button>
-              </div>
             </div>
             <div className="preview-stage" data-reveal>
               <div
@@ -577,11 +549,15 @@ function App() {
                   <span className="page-label">{previews[preview].kicker}</span>
                   <h3>{previews[preview].title}</h3>
                   <div className="fact-number">
-                    {preview === 0 ? "127" : preview === 1 ? "16" : "1935"}
+                    {preview === 0
+                      ? "Famous Fans and Alumni"
+                      : preview === 1
+                        ? "16"
+                        : "1935"}
                   </div>
                   <p>
                     {preview === 0
-                      ? "meetings and counting"
+                      ? "meetings"
                       : preview === 1
                         ? "Do you know all the famous fans from your school?"
                         : "the year the first Heisman was awarded"}
