@@ -38,6 +38,28 @@ const questions = [
   },
 ];
 
+type QuizQuestion = {
+  question: string;
+  choices: string[];
+  answer: number;
+};
+
+function shuffleQuestion(q: QuizQuestion): QuizQuestion {
+  const order = q.choices.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return {
+    question: q.question,
+    choices: order.map((i) => q.choices[i]),
+    answer: order.findIndex((i) => i === q.answer),
+  };
+}
+
+// Reshuffled once per page load so answer positions differ every visit.
+const quizSet = questions.map(shuffleQuestion);
+
 const schools = [
   ["AL", "Alabama"],
   ["AR", "Arkansas"],
@@ -95,10 +117,10 @@ function Quiz() {
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
-  const finished = step === questions.length;
+  const finished = step === quizSet.length;
   const score = answers.reduce(
     (total, answer, index) =>
-      total + Number(answer === questions[index].answer),
+      total + Number(answer === quizSet[index].answer),
     0,
   );
 
@@ -119,7 +141,7 @@ function Quiz() {
   };
 
   const share = async () => {
-    const text = `I scored ${score}/${questions.length} on the SEC Trivia challenge. Think you can beat me?`;
+    const text = `I scored ${score}/${quizSet.length} on the SEC Trivia challenge. Think you can beat me?`;
     if (navigator.share) {
       await navigator.share({
         title: "SEC Trivia Challenge",
@@ -138,18 +160,18 @@ function Quiz() {
         <>
           <div className="quiz-meta">
             <span>
-              Question {step + 1} of {questions.length}
+              Question {step + 1} of {quizSet.length}
             </span>
-            <span>{Math.round((step / questions.length) * 100)}% complete</span>
+            <span>{Math.round((step / quizSet.length) * 100)}% complete</span>
           </div>
           <div className="progress-track">
-            <span style={{ width: `${(step / questions.length) * 100}%` }} />
+            <span style={{ width: `${(step / quizSet.length) * 100}%` }} />
           </div>
-          <h3>{questions[step].question}</h3>
+          <h3>{quizSet[step].question}</h3>
           <div className="answer-grid">
-            {questions[step].choices.map((choice, index) => {
+            {quizSet[step].choices.map((choice, index) => {
               const isSelected = selected === index;
-              const isCorrectAnswer = questions[step].answer === index;
+              const isCorrectAnswer = quizSet[step].answer === index;
               const showCorrect = selected !== null && isCorrectAnswer;
               const showWrong = isSelected && !isCorrectAnswer;
               const className = showWrong
@@ -178,7 +200,7 @@ function Quiz() {
           <p className="eyebrow">Final score</p>
           <div className="score">
             {score}
-            <span>/{questions.length}</span>
+            <span>/{quizSet.length}</span>
           </div>
           <h3>
             {score === 4
@@ -249,18 +271,18 @@ function App() {
       question:
         "What U.S. President was in attendance when Arkansas won the basketball national championship in 1994?",
       choices: [
-        "Bill Clinton",
-        "George H.W. Bush",
         "Ronald Reagan",
+        "Bill Clinton",
         "Jimmy Carter",
+        "George H.W. Bush",
       ],
-      answer: 0,
+      answer: 1,
     },
     AU: {
       question:
         "What former Auburn baseball star is enshrined in both the Atlanta Braves and Oakland A's hall of fames?",
-      choices: ["Tim Raines", "Tim Hudson", "Bobby Cox", "Chipper Jones"],
-      answer: 1,
+      choices: ["Tim Raines", "Bobby Cox", "Chipper Jones", "Tim Hudson"],
+      answer: 3,
     },
     FL: {
       question:
@@ -298,24 +320,14 @@ function App() {
     LS: {
       question:
         "What former LSU men's basketball star leads the NCAA in most points scored in a career?",
-      choices: [
-        "Pete Maravich",
-        "Cedric Cebally",
-        "Eric Paschall",
-        "Michael Jordan",
-      ],
-      answer: 0,
+      choices: ["Cedric Cebally", "Eric Paschall", "Michael Jordan", "Pete Maravich"],
+      answer: 3,
     },
     MS: {
       question:
         "What former Bulldog All-American baseball player went on to manage five MLB teams to 1,727 wins?",
-      choices: [
-        "Buck Showalter",
-        "Chris Stratton",
-        "John Gibbons",
-        "Bob Melvin",
-      ],
-      answer: 0,
+      choices: ["Chris Stratton", "John Gibbons", "Buck Showalter", "Bob Melvin"],
+      answer: 2,
     },
     MU: {
       question:
@@ -326,24 +338,19 @@ function App() {
     OK: {
       question:
         "What former Arkansas football player led the Sooners to three national championships?",
-      choices: [
-        "Barry Switzer",
-        "Steve Spurrier",
-        "Bobby Bowden",
-        "Jim Wesseling",
-      ],
-      answer: 0,
+      choices: ["Steve Spurrier", "Barry Switzer", "Bobby Bowden", "Jim Wesseling"],
+      answer: 1,
     },
     OM: {
       question:
         "What Ole Miss alum won both a Nobel Prize and Pulitzer Prize for literature?",
       choices: [
-        "William Faulkner",
         "Robert Penn Warren",
         "John Kennedy Toole",
         "Studs Terkel",
+        "William Faulkner",
       ],
-      answer: 0,
+      answer: 3,
     },
     SC: {
       question:
@@ -355,31 +362,36 @@ function App() {
       question:
         "What legendary coach, who played football for Robert Neyland at Tennessee, eventually won two SEC titles at Georgia Tech?",
       choices: [
-        "Bobby Dodd",
         "Sherrill Jones",
-        "Franky Schembechler",
         "Phil Fulmer",
+        "Bobby Dodd",
+        "Franky Schembechler",
       ],
-      answer: 0,
+      answer: 2,
     },
     AM: {
       question:
         "What Aggie legend won four World Series rings and the AL Rookie of the Year award in the MLB?",
-      choices: [
-        "Chuck Knoblauch",
-        "Roger Clemens",
-        "J.T. Snow",
-        "Shawn Kilgore",
-      ],
-      answer: 0,
+      choices: ["Roger Clemens", "Chuck Knoblauch", "J.T. Snow", "Shawn Kilgore"],
+      answer: 1,
     },
     VU: {
       question:
         "What Vandy alum won three NBA titles with Michael Jordan and the Chicago Bulls in the 90s?",
-      choices: ["Will Perdue", "Frank Davis", "Luke Kornet", "Damian Jones"],
-      answer: 0,
+      choices: ["Frank Davis", "Luke Kornet", "Damian Jones", "Will Perdue"],
+      answer: 3,
     },
   };
+
+  // Reshuffled once per page load; stable for the session.
+  const [shuffledSchoolQuestions] = useState(() =>
+    Object.fromEntries(
+      Object.entries(schoolQuestions).map(([key, q]) => [
+        key,
+        shuffleQuestion(q),
+      ]),
+    ),
+  );
 
   useEffect(() => {
     const revealItems = Array.from(
@@ -714,12 +726,15 @@ function App() {
                 <strong>
                   {schools[openSchool][0]} — {schools[openSchool][1]}
                 </strong>
-                <h3>{schoolQuestions[schools[openSchool][0]].question}</h3>
+                <h3>
+                  {shuffledSchoolQuestions[schools[openSchool][0]].question}
+                </h3>
                 <div className="school-popup-answers">
-                  {schoolQuestions[schools[openSchool][0]].choices.map(
+                  {shuffledSchoolQuestions[schools[openSchool][0]].choices.map(
                     (choice, i) => {
                       const isCorrect =
-                        i === schoolQuestions[schools[openSchool][0]].answer;
+                        i === shuffledSchoolQuestions[schools[openSchool][0]]
+                          .answer;
                       const isSelected = schoolFeedback?.index === i;
                       const showSuccess = isSelected && isCorrect;
                       const showError = isSelected && !isCorrect;
