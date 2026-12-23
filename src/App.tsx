@@ -624,7 +624,7 @@ function App() {
                   </div>
                   <p>
                     {preview === 0
-                      ? "meetings"
+                      ? ""
                       : preview === 1
                         ? "Do you know all the famous fans from your school?"
                         : "the year the first Heisman was awarded"}
