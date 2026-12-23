@@ -63,20 +63,16 @@
 }
 .wordmark-logo {
   display: block;
-  width: 116px;
-  height: 52px;
-  overflow: hidden;
-  background: var(--sky);
+  height: 54px;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .wordmark-logo:hover {
   transform: translateY(-2px) rotate(-1deg);
 }
 .wordmark-logo img {
-  width: 100%;
+  display: block;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  width: auto;
 }
 .topbar nav {
   display: flex;
@@ -1100,8 +1096,8 @@ h2 em {
 }
 .publisher img {
   width: 145px;
-  aspect-ratio: 1;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 .publisher h2 {
   font-size: 42px;
@@ -1322,8 +1318,7 @@ footer {
     display: none;
   }
   .wordmark-logo {
-    width: 104px;
-    height: 46px;
+    height: 44px;
   }
   .hero {
     display: flex;

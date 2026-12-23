@@ -381,7 +381,7 @@ function App() {
             href="#top"
             aria-label="Sky Blue Media home"
           >
-            <img src="/sky-blue-media.jpeg" alt="Sky Blue Media" />
+            <img src="/sky-blue-media-logo.png" alt="Sky Blue Media" />
           </a>
           <nav aria-label="Main navigation">
             <a href="#inside">Inside the book</a>
@@ -756,7 +756,7 @@ function App() {
 
           <section className="newsletter">
             <div className="publisher" data-reveal>
-              <img src="/sky-blue-media.jpeg" alt="Sky Blue Media" />
+              <img src="/sky-blue-media-logo.png" alt="Sky Blue Media" />
               <div>
                 <p className="eyebrow">
                   <span /> About the publisher
