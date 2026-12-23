@@ -85,7 +85,8 @@ const previews = [
     kicker: "Rivalries",
     title: "",
     color: "#f4b942",
-    question: "What Texas grad played Davy Crockett and Daniel Boone?",
+    question:
+      "Besides Matthew McConaughey, what Texas alum starred in the movie Dazed and Confused?",
   },
 ];
 
@@ -228,88 +229,154 @@ function App() {
     { question: string; choices: string[]; answer: number }
   > = {
     TX: {
-      question: "What Texas grad played Davy Crockett and Daniel Boone?",
+      question:
+        "Besides Matthew McConaughey, what Texas alum starred in the movie Dazed and Confused?",
       choices: [
-        "Matthew McConaughey",
-        "Earl Campbell",
-        "Fess Parker",
-        "Wes Anderson",
+        "Jennifer Aniston",
+        "Renée Zellweger",
+        "Jenna Elfman",
+        "Milla Jovovich",
       ],
-      answer: 2,
+      answer: 1,
     },
     AL: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "Bear Bryant played at Alabama during the coaching tenure of what Notre Dame graduate, who played for the Irish under Knute Rockne?",
+      choices: ["Frank Thomas", "Paul Bryant", "Shug Peacock", "Wallace Wade"],
       answer: 0,
     },
     AR: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What U.S. President was in attendance when Arkansas won the basketball national championship in 1994?",
+      choices: [
+        "Bill Clinton",
+        "George H.W. Bush",
+        "Ronald Reagan",
+        "Jimmy Carter",
+      ],
       answer: 0,
     },
     AU: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
-      answer: 0,
+      question:
+        "What former Auburn baseball star is enshrined in both the Atlanta Braves and Oakland A's hall of fames?",
+      choices: ["Tim Raines", "Tim Hudson", "Bobby Cox", "Chipper Jones"],
+      answer: 1,
     },
     FL: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
-      answer: 0,
+      question:
+        "Currently the third-leading scorer in SEC history, what former Gator won two NBA titles with the Houston Rockets?",
+      choices: [
+        "Alonzo Mourning",
+        "Ronnie Williams",
+        "Vernon Maxwell",
+        "Nick Anderson",
+      ],
+      answer: 2,
     },
     GA: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What American Idol and Wheel of Fortune host attended UGA before moving to Hollywood?",
+      choices: [
+        "Ryan Seacrest",
+        "Harry Connick Jr.",
+        "Cady Huffman",
+        "Carson Daly",
+      ],
       answer: 0,
     },
     KY: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
-      answer: 0,
+      question:
+        "What former Kentucky legend is one of only 13 people to have played in both the NBA and MLB?",
+      choices: [
+        "Anthony Davis",
+        "Dwyane Wade",
+        "Cotton Nash",
+        "Marques Tootoo",
+      ],
+      answer: 2,
     },
     LS: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What former LSU men's basketball star leads the NCAA in most points scored in a career?",
+      choices: [
+        "Pete Maravich",
+        "Cedric Cebally",
+        "Eric Paschall",
+        "Michael Jordan",
+      ],
       answer: 0,
     },
     MS: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What former Bulldog All-American baseball player went on to manage five MLB teams to 1,727 wins?",
+      choices: [
+        "Buck Showalter",
+        "Chris Stratton",
+        "John Gibbons",
+        "Bob Melvin",
+      ],
       answer: 0,
     },
     MU: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What famous Missouri graduate starred in mainstream Hollywood productions such as Mad Men, Richard Jewell, Million Dollar Arm and The Town?",
+      choices: ["Jon Hamm", "Charlie Day", "Josh Brolin", "Elden Henson"],
       answer: 0,
     },
     OK: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What former Arkansas football player led the Sooners to three national championships?",
+      choices: [
+        "Barry Switzer",
+        "Steve Spurrier",
+        "Bobby Bowden",
+        "Jim Wesseling",
+      ],
       answer: 0,
     },
     OM: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What Ole Miss alum won both a Nobel Prize and Pulitzer Prize for literature?",
+      choices: [
+        "William Faulkner",
+        "Robert Penn Warren",
+        "John Kennedy Toole",
+        "Studs Terkel",
+      ],
       answer: 0,
     },
     SC: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What Gamecock head coach is the only person to have won the Naismith Award as both a player and a coach?",
+      choices: ["Dawn Staley", "Kim Mulkey", "Mick Cronin", "Tad McPherson"],
       answer: 0,
     },
     TN: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What legendary coach, who played football for Robert Neyland at Tennessee, eventually won two SEC titles at Georgia Tech?",
+      choices: [
+        "Bobby Dodd",
+        "Sherrill Jones",
+        "Franky Schembechler",
+        "Phil Fulmer",
+      ],
       answer: 0,
     },
     AM: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What Aggie legend won four World Series rings and the AL Rookie of the Year award in the MLB?",
+      choices: [
+        "Chuck Knoblauch",
+        "Roger Clemens",
+        "J.T. Snow",
+        "Shawn Kilgore",
+      ],
       answer: 0,
     },
     VU: {
-      question: "Coming soon — your school's trivia question.",
-      choices: ["A", "B", "C", "D"],
+      question:
+        "What Vandy alum won three NBA titles with Michael Jordan and the Chicago Bulls in the 90s?",
+      choices: ["Will Perdue", "Frank Davis", "Luke Kornet", "Damian Jones"],
       answer: 0,
     },
   };
@@ -568,10 +635,10 @@ function App() {
                   <span className="small-rule">QUICK FIRE</span>
                   <h4>{previews[preview].question}</h4>
                   {[
-                    "A  Matthew McConaughey",
-                    "B  Earl Campbell",
-                    "C  Fess Parker",
-                    "D  Wes Anderson",
+                    "A  Jennifer Aniston",
+                    "B  Renée Zellweger",
+                    "C  Jenna Elfman",
+                    "D  Milla Jovovich",
                   ].map((item) => (
                     <div className="fake-answer" key={item}>
                       {item}
