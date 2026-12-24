@@ -443,7 +443,7 @@ function App() {
         <meta property="og:url" content="https://skybluemedia.us/" />
         <meta
           property="og:image"
-          content="https://skybluemedia.us/sec-trivia-cover.png"
+          content="https://skybluemedia.us/sky-blue-media-logo.png"
         />
       </Helmet>
 
