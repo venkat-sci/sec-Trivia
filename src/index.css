@@ -892,7 +892,7 @@ h2 em {
 .school-popup {
   background: var(--cream);
   border: 1px solid var(--line);
-  box-shadow: 12px 12px 0 var(--gold);
+  box-shadow: 0 10px 30px rgba(18, 23, 34, 0.25);
   padding: 32px;
   max-width: 460px;
   width: 100%;
